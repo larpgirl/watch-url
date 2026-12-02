@@ -13,7 +13,7 @@ import textwrap
 import urllib.request
 from datetime import datetime, timezone
 
-FC_SCRAPE = "http://127.0.0.1:3002/v2/scrape"
+FC_SCRAPE = os.environ.get("SCRAPE_URL", "http://127.0.0.1:3002/v2/scrape")
 REDIS = ["sudo", "docker", "exec", "firecrawl-redis-1", "redis-cli"]
 CACHE = os.path.expanduser("~/.cache/url-watch")
 
